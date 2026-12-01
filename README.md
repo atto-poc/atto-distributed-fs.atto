@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Metadata coordinator, block actors, replica catalog, file handle. Use explicit state owners and bounded typed messages.
+
+### Algorithm and implementation order
+Start with bounded files and fixed blocks, assign checksummed replicas; publish file manifest only after required replica acknowledgments. Recover missing blocks and validate generation.
+
+### Executable acceptance workload
+Write/read multiple synthetic files, remove a replica, repair and compare digests; reject stale handles and incomplete manifests.
+
+### Formal obligations
+No committed manifest points to insufficient acknowledged replicas under specified fault model; snapshot consistency. Document assumptions, model bounds and counterexamples; model evidence does not certify guest execution.
+
+### Benchmark
+Read/write bandwidth, repair time, metadata memory. Pin workload, compiler/source SHAs, environment and actual runner; record raw measurements.
+
+### Delivery gates
+- Deterministic Atto fixture with independent oracle and negative tests.
+- Real guest integration and bounded-resource/failure tests, when authorized.
+- Formal checks and applicable backend parity; AOT/zero-guest-GC require measured evidence. Host-only and zero-step CI are not guest evidence.
+<!-- /atto-poc-implementation-v2 -->
